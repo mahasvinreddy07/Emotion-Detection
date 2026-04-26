@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EmotiScan — Real-Time Facial Emotion Recognition</title>
+  <meta name="description" content="Real-time emotional facial recognition powered by deep learning. Detect 7 emotions live via your webcam." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── Animated Background ── -->
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- ── Header ── -->
+<header class="header">
+  <div class="logo">
+    <span class="logo-icon">🧠</span>
+    <span class="logo-text">Emoti<span class="accent">Scan</span></span>
+  </div>
+  <div class="header-badges">
+    <span class="badge" id="attention-badge">👁️ Waiting...</span>
+    <span class="badge" id="model-badge">⚙ Loading...</span>
+    <span class="badge badge-live" id="status-badge">● OFFLINE</span>
+  </div>
+</header>
+
+<!-- ── Main Layout ── -->
+<main class="main-layout">
+
+  <!-- ── Left: Camera Panel ── -->
+  <section class="camera-panel glass">
+    <div class="panel-title">
+      <span>📷</span> Live Camera Feed
+      <span class="fps-counter" id="fps-counter">0 FPS</span>
+    </div>
+
+    <div class="video-container" id="video-container">
+      <video id="video" autoplay muted playsinline></video>
+      <canvas id="overlay-canvas"></canvas>
+
+      <!-- Permission overlay -->
+      <div class="cam-placeholder" id="cam-placeholder">
+        <div class="placeholder-icon">📷</div>
+        <div class="placeholder-title">Camera Access Required</div>
+        <div class="placeholder-sub">Click Start to enable your webcam</div>
+      </div>
+    </div>
+
+    <!-- Face count bar -->
+    <div class="face-info-bar">
+      <div class="face-count-pill" id="face-count-pill">
+        <span id="face-count-icon">👤</span>
+        <span id="face-count-text">No faces detected</span>
+      </div>
+      <div class="controls">
+        <button class="btn btn-primary" id="start-btn">▶ Start</button>
+        <button class="btn btn-danger" id="stop-btn" disabled>■ Stop</button>
+        <button class="btn btn-ghost" id="detect-btn" disabled>🔍 Detect</button>
+        <div style="width: 1px; height: 24px; background: var(--border); margin: 0 4px;"></div>
+        <input type="file" id="upload-input" accept="image/*" style="display:none" />
+        <button class="btn btn-ghost" id="upload-btn">📁 Upload</button>
+        
+        <div style="width: 1px; height: 24px; background: var(--border); margin: 0 4px;"></div>
+        
+        <label class="toggle-control">
+          <input type="checkbox" id="gray-toggle" />
+          <span class="toggle-label">Grayscale</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Right: Emotion Panel ── -->
+  <aside class="emotion-panel">
+
+    <!-- Dominant Emotion Card -->
+    <div class="dominant-card glass" id="dominant-card">
+      <div class="dominant-emoji" id="dominant-emoji">🎭</div>
+      <div class="dominant-emotion" id="dominant-emotion">Awaiting...</div>
+      <div class="dominant-confidence" id="dominant-confidence">Start camera to begin</div>
+      <div class="dominant-pulse" id="dominant-pulse"></div>
+    </div>
+
+    <!-- Emotion Bars -->
+    <div class="emotion-bars glass">
+      <div class="panel-title"><span>📊</span> Emotion Breakdown</div>
+      <div class="bars-list" id="bars-list">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+
+    <!-- History Timeline -->
+    <div class="history-card glass">
+      <div class="panel-title"><span>🕒</span> Emotion History</div>
+      <div class="history-chips" id="history-chips">
+        <span class="history-empty">History will appear here...</span>
+      </div>
+    </div>
+
+    <!-- Engagement Card -->
+    <div class="engagement-card glass" id="engagement-card" style="display:none">
+      <div class="panel-title" style="margin-bottom:8px"><span>🎓</span> E-Learning Monitor</div>
+      <div class="engagement-stats">
+        <div class="engagement-score" id="engagement-score">100%</div>
+        <div class="engagement-label">Focused Time</div>
+      </div>
+      <div class="bar-track mt-2">
+        <div class="bar-fill" id="engagement-bar" style="background:var(--green); width:100%"></div>
+      </div>
+    </div>
+
+  </aside>
+</main>
+
+<!-- ── Snapshot Modal ── -->
+<div class="modal-overlay" id="snapshot-modal">
+  <div class="modal glass">
+    <div class="modal-header">
+      <span>📸 Snapshot</span>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <canvas id="snapshot-canvas"></canvas>
+    <button class="btn btn-primary" id="download-btn">⬇ Download</button>
+  </div>
+</div>
+
+<!-- Hidden capture canvas -->
+<canvas id="capture-canvas" style="display:none"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
